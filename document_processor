@@ -1,0 +1,67 @@
+
+import fitz
+
+
+def extract_text_from_pdfs(uploaded_files):
+
+    all_pages = []
+
+    for file in uploaded_files:
+
+        pdf_bytes = file.getvalue()
+
+        pdf = fitz.open(
+            stream=pdf_bytes,
+            filetype="pdf"
+        )
+
+        for page_number, page in enumerate(pdf):
+
+            text = page.get_text("text").strip()
+
+            if text:
+                all_pages.append({
+                    "text": text,
+                    "source": file.name,
+                    "page": page_number + 1
+                })
+
+        pdf.close()
+
+    return all_pages
+
+
+def create_chunks(
+    pages,
+    chunk_size=1000,
+    overlap=200
+):
+
+    chunks = []
+
+    for page in pages:
+
+        text = page["text"]
+
+        start = 0
+
+        while start < len(text):
+
+            end = start + chunk_size
+
+            chunk_text = text[start:end].strip()
+
+            if chunk_text:
+
+                chunks.append({
+                    "text": chunk_text,
+                    "source": page["source"],
+                    "page": page["page"]
+                })
+
+            if end >= len(text):
+                break
+
+            start = end - overlap
+
+    return chunks

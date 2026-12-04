@@ -1,0 +1,22 @@
+# Virtual environment
+venv/
+
+# API keys
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Uploaded documents
+uploads/
+
+# Database
+*.db
+
+# Generated vector files
+*.pkl
+
+# Sample PDFs
+sample.pdf
+scanned_page.pdf
